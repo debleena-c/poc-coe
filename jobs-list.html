@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- IE compatibility -->
+
+    <title>Job portal</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!--font Noto sans-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="dashboard-logo">
+            <i class="fas fa-layer-group"></i>
+        </div>
+
+        <a href="dashboard-intern.html" class="dashboard-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="jobs-list.html" class="dashboard-nav-item active">
+            <i class="fas fa-chart-bar"></i>
+            <span>Jobs</span>
+        </a>
+
+        <a href="exams.html" class="dashboard-nav-item">
+            <i class="fas fa-clipboard-list"></i>
+            <span>Exams</span>
+        </a>
+
+        <a href="interviews.html" class="dashboard-nav-item">
+            <i class="fas fa-user-friends"></i>
+            <span>Interviews</span>
+        </a>
+        <a href="#" class="dashboard-nav-item">
+            <i class="fas fa-question-circle"></i>
+            <span>Support</span>
+        </a>
+
+        <a href="#" class="dashboard-nav-item" style="margin-top: auto;">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-main-content">
+        <!-- Top Bar -->
+        <div class="dashboard-top-bar">
+            <h1>Intern Dashboard</h1>
+            <div class="flex-grow-1 text-end d-flex align-items-center justify-content-end gap-4">
+                <span class="user-name">Alex Doe<img
+                        src="https://ui-avatars.com/api/?name=Alex+Doe&background=e0e0e0&color=666"
+                        style="width: 35px; height: 35px; border-radius: 50%; margin-left: 6px;" alt="Profile"></span>
+                <div class="notification-badge">
+                    <i class="fas fa-bell" style="font-size: 20px; color: var(--text-muted);"></i>
+                    <span class="badge"></span>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Jobs Content -->
+        <div class="jobs-content">
+            <div class="jobs-header">
+                <h1>Explore Available Job Opportunities</h1>
+
+                <!-- Search Bar -->
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search by job title, company, or keyword">
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-row">
+                    <div class="filter-dropdown">
+                        <button class="filter-btn">
+                            Location
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="filter-dropdown">
+                        <button class="filter-btn">
+                            Job Type
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="filter-dropdown">
+                        <button class="filter-btn">
+                            Department
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="filter-dropdown">
+                        <button class="filter-btn">
+                            Sort by
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Cards -->
+            <div class="job-cards">
+                <!-- Job Card 1 -->
+                <div class="job-card">
+                    <div class="company-logo">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="job-info">
+                        <h3 class="job-title">Software Engineer Intern</h3>
+                        <p class="company-name">Innovatech Solutions</p>
+                        <div class="job-meta">
+                            <span class="job-meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Kolkata, India
+                            </span>
+                            <span class="job-meta-item">
+                                <i class="fas fa-briefcase"></i>
+                                Full-time Internship
+                            </span>
+                        </div>
+                    </div>
+                    <div class="job-actions">
+                        <a href="job-application.html" class="apply-btn">Apply Now</a>
+                        <a href="#jdModal" class="view-details-btn" data-bs-toggle="modal">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Job Card 2 -->
+                <div class="job-card">
+                    <div class="company-logo" style="background: linear-gradient(135deg, #1e3a5f, #2d5a8c);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="job-info">
+                        <h3 class="job-title">Data Science Intern</h3>
+                        <p class="company-name">QuantumLeap Tech</p>
+                        <div class="job-meta">
+                            <span class="job-meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Kolkata, India
+                            </span>
+                            <span class="job-meta-item">
+                                <i class="fas fa-clock"></i>
+                                Part-time Job
+                            </span>
+                        </div>
+                    </div>
+                    <div class="job-actions">
+                        <a href="job-application.html" class="apply-btn">Apply Now</a>
+                        <a href="#jdModal" class="view-details-btn" data-bs-toggle="modal">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Job Card 3 -->
+                <div class="job-card">
+                    <div class="company-logo" style="background: linear-gradient(135deg, #4a2c5f, #6d4a8c);">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <div class="job-info">
+                        <h3 class="job-title">Marketing Intern</h3>
+                        <p class="company-name">Cyber-Secure Inc.</p>
+                        <div class="job-meta">
+                            <span class="job-meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Kolkata, India
+                            </span>
+                            <span class="job-meta-item">
+                                <i class="fas fa-briefcase"></i>
+                                Full-time Job
+                            </span>
+                        </div>
+                    </div>
+                    <div class="job-actions">
+                        <a href="job-application.html" class="apply-btn">Apply Now</a>
+                        <a href="#" class="view-details-btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Job Card 4 -->
+                <div class="job-card">
+                    <div class="company-logo" style="background: linear-gradient(135deg, #2d4a5f, #4a6f8c);">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <div class="job-info">
+                        <h3 class="job-title">UX/UI Design Intern</h3>
+                        <p class="company-name">NextGen AI</p>
+                        <div class="job-meta">
+                            <span class="job-meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Kolkata, India
+                            </span>
+                            <span class="job-meta-item">
+                                <i class="fas fa-briefcase"></i>
+                                Full-time Job
+                            </span>
+                            <span class="job-meta-item">
+                                <i class="fas fa-wifi"></i>
+                                Remote Optional
+                            </span>
+                        </div>
+                    </div>
+                    <div class="job-actions">
+                        <a href="job-application.html" class="apply-btn">Apply Now</a>
+                        <a href="#" class="view-details-btn">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JD MODAL -->
+    <div class="modal fade" id="jdModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Job Description – Frontend Internship</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="jd-section">
+                        <h4>Role Overview</h4>
+                        <p>
+                            As a Frontend Intern, you will collaborate with the engineering team to build, test,
+                            and improve user-facing web interfaces. You will work with modern web technologies
+                            to deliver responsive, accessible, and high-performance applications.
+                        </p>
+                    </div>
+
+                    <div class="jd-section">
+                        <h4>Key Responsibilities</h4>
+                        <ul>
+                            <li>Develop UI components using HTML, CSS, and JavaScript.</li>
+                            <li>Convert design wireframes into functional interfaces.</li>
+                            <li>Optimize pages for performance and responsiveness.</li>
+                            <li>Participate in code reviews and follow best practices.</li>
+                            <li>Assist with API integration and functional testing.</li>
+                        </ul>
+                    </div>
+
+                    <div class="jd-section">
+                        <h4>Required Skills</h4>
+                        <ul>
+                            <li>Strong understanding of HTML5, CSS3, JavaScript (ES6).</li>
+                            <li>Basic experience with Bootstrap layout system.</li>
+                            <li>Familiarity with Git or version control workflows.</li>
+                            <li>Good debugging and problem-solving abilities.</li>
+                        </ul>
+                    </div>
+
+                    <div class="jd-section">
+                        <h4>Assessment Format</h4>
+                        <ol>
+                            <li>UI Implementation Task</li>
+                            <li>JavaScript Logic Problem</li>
+                            <li>Short Q&A on frontend fundamentals</li>
+                        </ol>
+                    </div>
+
+                    <div class="jd-section">
+                        <h4>Additional Notes</h4>
+                        <p>
+                            Please ensure a stable internet connection during the assessment.
+                            The meeting link and instructions will be sent via your registered email.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/custom.js"></script>
+
+
+
+</body>
+
+</html>

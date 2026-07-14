@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- IE compatibility -->
+
+    <title>Job portal</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!--font Noto sans-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="dashboard-logo">
+            <i class="fas fa-layer-group"></i>
+        </div>
+        <a href="dashboard-super-admin.html" class="dashboard-nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="approvals.html" class="dashboard-nav-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Approvals</span>
+        </a>
+        <a href="users-role.html" class="dashboard-nav-item">
+            <i class="fas fa-users-cog"></i>
+            <span>Users & Roles</span>
+        </a>
+        <a href="" class="dashboard-nav-item">
+            <i class="fas fa-chart-bar"></i>
+            <span>Reports</span>
+        </a>
+        <a href="" class="dashboard-nav-item">
+            <i class="fas fa-cog"></i>
+            <span>System Settings</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="dashboard-main-content">
+        <!-- Top Bar -->
+        <div class="dashboard-top-bar">
+            <h1>Super Admin Dashboard</h1>
+            <div class="flex-grow-1 text-end d-flex align-items-center justify-content-end gap-4">
+                <div class="global-search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search applications, ID, or tags...">
+                </div>
+                <!-- <div class="status-badge">
+                    <span class="status-dot"></span>
+                    SYSTEM ONLINE
+                </div> -->
+                <span class="user-name">Alex Doe<img
+                        src="https://ui-avatars.com/api/?name=Alex+Doe&background=e0e0e0&color=666"
+                        style="width: 35px; height: 35px; border-radius: 50%; margin-left: 6px;" alt="Profile"></span>
+                <div class="notification-badge">
+                    <i class="fas fa-bell" style="font-size: 20px; color: var(--text-muted);"></i>
+                    <span class="badge"></span>
+                </div>
+            </div>
+        </div>
+        <div class="dashboard-content">
+            <div class="content-area with-right-sidebar">
+                <!-- Stats Grid -->
+                <div class="stats-grid dashboard-stats-grid">
+                    <!-- <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-file-circle-exclamation"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h2>125</h2>
+                            <p>Pending Applications</p>
+                        </div>
+                    </div> -->
+                    <div class="stat-card dashboard-card-highlight">
+                        <div class="stat-header">
+                            <span class="stat-title">Pending Approvals</span>
+                            <div class="stat-icon orange">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">12</div>
+                    </div>
+
+                    <div class="stat-card dashboard-card-highlight">
+                        <div class="stat-header">
+                            <span class="stat-title">Interns</span>
+                            <div class="stat-icon blue">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">1,240</div>
+                    </div>
+
+                    <div class="stat-card dashboard-card-highlight">
+                        <div class="stat-header">
+                            <span class="stat-title">Examiners</span>
+                            <div class="stat-icon purple">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">45</div>
+                    </div>
+
+                    <div class="stat-card dashboard-card-highlight">
+                        <div class="stat-header">
+                            <span class="stat-title">Interviewers</span>
+                            <div class="stat-icon red">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">12</div>
+                    </div>
+
+                    <div class="stat-card dashboard-card-highlight">
+                        <div class="stat-header">
+                            <span class="stat-title">Admins</span>
+                            <div class="stat-icon indigo">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">5</div>
+                    </div>
+
+                    <div class="stat-card dashboard-card-highlight">
+                        <div class="stat-header">
+                            <span class="stat-title">Active Today</span>
+                            <div class="stat-icon green">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value">892</div>
+                    </div>
+                </div>
+
+                <!-- Approvals Queue -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Recent Approvals queue</h2>
+                        <div class="header-actions">
+                            <!-- <button class="btn btn-secondary">
+                                <i class="fas fa-filter"></i>
+                                FILTER
+                            </button> -->
+                            <select class="filter-select form-control" style="width: 230px;">
+                                <option>Choose Applicants</option>
+                                <option>Examiners Schedule</option>
+                                <option>Exam Schedule</option>
+                                <option>Interview Schedule</option>
+                                <option>Interviewers Schedule</option>
+                                <option>Exam Result</option>
+                                <option>Interview Result</option>
+                                <option></option>
+                            </select>
+                            <a href="approvals.html" class="btn btn-primary w-auto">VIEW ALL</a>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="approvals-table">
+                            <thead>
+                                <tr>
+                                    <th>TYPE</th>
+                                    <th>SUBMITTED BY</th>
+                                    <th>DATE</th>
+                                    <th>SUMMARY</th>
+                                    <th style="text-align: center;">ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="type-badge application">APPLICATION</span></td>
+                                    <td>
+                                        <div class="user-info">
+                                            <div class="user-avatar">JD</div>
+                                            <div class="user-details">
+                                                <span class="user-name">John Doe</span>
+                                                <span class="user-role">ID: 74162</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Oct 24, 2023</td>
+                                    <td>
+                                        <div>Senior Data Scientist</div>
+                                        <div style="font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem;">
+                                            Review required for PhD credentials
+                                            <span class="priority-badge priority-high">HIGH PRIORITY</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons" style="justify-content: center;">
+                                            <button class="action-btn success" title="Approve">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="action-btn danger" title="Reject">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                            <button class="action-btn info" title="View Details" onclick="openModal()">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="type-badge exam">EXAM SCHEDULE</span></td>
+                                    <td>
+                                        <div class="user-info">
+                                            <div class="user-avatar"
+                                                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                                JS</div>
+                                            <div class="user-details">
+                                                <span class="user-name">Jane Smith</span>
+                                                <span class="user-role">Coordinator</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Oct 24, 2023</td>
+                                    <td>
+                                        <div>ML Basics Exam Slot A</div>
+                                        <div style="font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem;">
+                                            Schedule conflict check needed
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons" style="justify-content: center;">
+                                            <button class="action-btn success" title="Approve">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="action-btn danger" title="Reject">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                            <button class="action-btn info" title="View Details" onclick="openModal()">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="type-badge interview">INTERVIEW</span></td>
+                                    <td>
+                                        <div class="user-info">
+                                            <div class="user-avatar"
+                                                style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                                SA</div>
+                                            <div class="user-details">
+                                                <span class="user-name">System Auto</span>
+                                                <span class="user-role">Automated</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Oct 23, 2023</td>
+                                    <td>
+                                        <div>Panel 3 Interview Slot</div>
+                                        <div style="font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem;">
+                                            Room allocation pending
+                                            <span class="priority-badge priority-medium">MEDIUM</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons" style="justify-content: center;">
+                                            <button class="action-btn success" title="Approve">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="action-btn danger" title="Reject">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                            <button class="action-btn info" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="type-badge result">RESULT</span></td>
+                                    <td>
+                                        <div class="user-info">
+                                            <div class="user-avatar"
+                                                style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                                                EM</div>
+                                            <div class="user-details">
+                                                <span class="user-name">Exam Module</span>
+                                                <span class="user-role">Batch Process</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Oct 23, 2023</td>
+                                    <td>
+                                        <div>Batch 42 Results</div>
+                                        <div style="font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem;">
+                                            Final verification step
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons" style="justify-content: center;">
+                                            <button class="action-btn success" title="Approve">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="action-btn danger" title="Reject">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                            <button class="action-btn info" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="type-badge application">APPLICATION</span></td>
+                                    <td>
+                                        <div class="user-info">
+                                            <div class="user-avatar"
+                                                style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                                                AJ</div>
+                                            <div class="user-details">
+                                                <span class="user-name">Alice Johnson</span>
+                                                <span class="user-role">ID: 76495</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Oct 22, 2023</td>
+                                    <td>
+                                        <div>Junior Analyst</div>
+                                        <div style="font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem;">
+                                            Portfolio attached
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons" style="justify-content: center;">
+                                            <button class="action-btn success" title="Approve">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="action-btn danger" title="Reject">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                            <button class="action-btn info" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- <div class="pagination">
+                        <button class="page-btn">PREV</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">NEXT</button>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="main-content with-right-sidebar">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Pending Approvals</span>
+                    <div class="stat-icon orange">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+                <div class="stat-value">12</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Interns</span>
+                    <div class="stat-icon blue">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                </div>
+                <div class="stat-value">1,240</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Examiners</span>
+                    <div class="stat-icon purple">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                </div>
+                <div class="stat-value">45</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Interviewers</span>
+                    <div class="stat-icon red">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+                <div class="stat-value">12</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Admins</span>
+                    <div class="stat-icon indigo">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                </div>
+                <div class="stat-value">5</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Active Today</span>
+                    <div class="stat-icon green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+                <div class="stat-value">892</div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <div class="section-header">
+                <h2>Approvals Queue</h2>
+                <div class="header-actions">
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-filter"></i>
+                        FILTER
+                    </button>
+                    <button class="btn btn-primary">VIEW ALL</button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TYPE</th>
+                            <th>SUBMITTED BY</th>
+                            <th>DATE</th>
+                            <th>SUMMARY</th>
+                            <th style="text-align: center;">ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="type-badge application">APPLICATION</span></td>
+                            <td>
+                                <div class="user-info">
+                                    <div class="user-avatar">JD</div>
+                                    <div class="user-details">
+                                        <span class="user-name">John Doe</span>
+                                        <span class="user-role">ID: 74162</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Oct 24, 2023</td>
+                            <td>
+                                <div>Senior Data Scientist</div>
+                                <div style="font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem;">
+                                    Review required for PhD credentials
+                                    <span class="priority-badge priority-high">HIGH PRIORITY</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="action-buttons" style="justify-content: center;">
+                                    <button class="action-btn success" title="Approve">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="action-btn danger" title="Reject">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                    <button class="action-btn info" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="type-badge exam">EXAM SCHEDULE</span></td>
+                            <td>
+                                <div class="user-info">
+                                    <div class="user-avatar"
+                                        style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">JS</div>
+                                    <div class="user-details">
+                                        <span class="user-name">Jane Smith</span>
+                                        <span class="user-role">Coordinator</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Oct 24, 2023</td>
+                            <td>
+                                <div>ML Basics Exam Slot A</div>
+                                <div style="font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem;">
+                                    Schedule conflict check needed
+                                </div>
+                            </td>
+                            <td>
+                                <div class="action-buttons" style="justify-content: center;">
+                                    <button class="action-btn success" title="Approve">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="action-btn danger" title="Reject">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                    <button class="action-btn info" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="type-badge interview">INTERVIEW</span></td>
+                            <td>
+                                <div class="user-info">
+                                    <div class="user-avatar"
+                                        style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">SA</div>
+                                    <div class="user-details">
+                                        <span class="user-name">System Auto</span>
+                                        <span class="user-role">Automated</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Oct 23, 2023</td>
+                            <td>
+                                <div>Panel 3 Interview Slot</div>
+                                <div style="font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem;">
+                                    Room allocation pending
+                                    <span class="priority-badge priority-medium">MEDIUM</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="action-buttons" style="justify-content: center;">
+                                    <button class="action-btn success" title="Approve">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="action-btn danger" title="Reject">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                    <button class="action-btn info" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="type-badge result">RESULT</span></td>
+                            <td>
+                                <div class="user-info">
+                                    <div class="user-avatar"
+                                        style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">EM</div>
+                                    <div class="user-details">
+                                        <span class="user-name">Exam Module</span>
+                                        <span class="user-role">Batch Process</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Oct 23, 2023</td>
+                            <td>
+                                <div>Batch 42 Results</div>
+                                <div style="font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem;">
+                                    Final verification step
+                                </div>
+                            </td>
+                            <td>
+                                <div class="action-buttons" style="justify-content: center;">
+                                    <button class="action-btn success" title="Approve">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="action-btn danger" title="Reject">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                    <button class="action-btn info" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="type-badge application">APPLICATION</span></td>
+                            <td>
+                                <div class="user-info">
+                                    <div class="user-avatar"
+                                        style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">AJ</div>
+                                    <div class="user-details">
+                                        <span class="user-name">Alice Johnson</span>
+                                        <span class="user-role">ID: 76495</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Oct 22, 2023</td>
+                            <td>
+                                <div>Junior Analyst</div>
+                                <div style="font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem;">
+                                    Portfolio attached
+                                </div>
+                            </td>
+                            <td>
+                                <div class="action-buttons" style="justify-content: center;">
+                                    <button class="action-btn success" title="Approve">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="action-btn danger" title="Reject">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                    <button class="action-btn info" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination">
+                <button class="page-btn">PREV</button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">NEXT</button>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Right Sidebar -->
+    <div class="right-sidebar">
+        <!-- Upcoming Schedule -->
+        <!-- <div class="widget">
+            <div class="widget-header">
+                <h3 class="widget-title">Upcoming Schedule</h3>
+                <a href="#" class="widget-link">FULL CALENDAR</a>
+            </div>
+
+            
+            <div class="calendar">
+                <div class="calendar-header">
+                    <div class="calendar-day">SU</div>
+                    <div class="calendar-day">MO</div>
+                    <div class="calendar-day">TU</div>
+                    <div class="calendar-day">WE</div>
+                    <div class="calendar-day">TH</div>
+                    <div class="calendar-day">FR</div>
+                    <div class="calendar-day">SA</div>
+                </div>
+                <div class="calendar-grid">
+                    <div class="calendar-date inactive">29</div>
+                    <div class="calendar-date inactive">30</div>
+                    <div class="calendar-date">1</div>
+                    <div class="calendar-date">2</div>
+                    <div class="calendar-date">3</div>
+                    <div class="calendar-date">4</div>
+                    <div class="calendar-date">5</div>
+                    <div class="calendar-date">6</div>
+                    <div class="calendar-date">7</div>
+                    <div class="calendar-date">8</div>
+                    <div class="calendar-date">9</div>
+                    <div class="calendar-date">10</div>
+                    <div class="calendar-date">11</div>
+                    <div class="calendar-date">12</div>
+                    <div class="calendar-date">13</div>
+                    <div class="calendar-date">14</div>
+                    <div class="calendar-date">15</div>
+                    <div class="calendar-date">16</div>
+                    <div class="calendar-date">17</div>
+                    <div class="calendar-date">18</div>
+                    <div class="calendar-date">19</div>
+                    <div class="calendar-date">20</div>
+                    <div class="calendar-date">21</div>
+                    <div class="calendar-date">22</div>
+                    <div class="calendar-date today">23</div>
+                    <div class="calendar-date">24</div>
+                    <div class="calendar-date">25</div>
+                    <div class="calendar-date">26</div>
+                    <div class="calendar-date">27</div>
+                    <div class="calendar-date">28</div>
+                    <div class="calendar-date">29</div>
+                    <div class="calendar-date">30</div>
+                    <div class="calendar-date">31</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 1rem;">
+                <div class="schedule-item">
+                    <div class="schedule-title">ML Exam - Batch 4</div>
+                    <div class="schedule-time">Oct 24 - 09:00 AM</div>
+                </div>
+                <div class="schedule-item" style="border-left-color: #ea580c;">
+                    <div class="schedule-title">Interview - Candidate #492</div>
+                    <div class="schedule-time">Oct 24 - 02:30 PM</div>
+                </div>
+                <button class="create-schedule-btn">
+                    <i class="fas fa-plus"></i>
+                    CREATE NEW SCHEDULE
+                </button>
+            </div>
+        </div> -->
+
+        <!-- Recent Activity -->
+        <div class="widget">
+            <div class="widget-header">
+                <h3 class="widget-title">Recent Activity</h3>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-dot blue"></div>
+                <div class="activity-content">
+                    <div class="activity-text">
+                        <strong>James Admin</strong> approved John Doe
+                    </div>
+                    <div class="activity-time">2 mins ago</div>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-dot green"></div>
+                <div class="activity-content">
+                    <div class="activity-text">
+                        System generated Report #402
+                    </div>
+                    <div class="activity-time">1 hour ago</div>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-dot orange"></div>
+                <div class="activity-content">
+                    <div class="activity-text">
+                        New application received
+                    </div>
+                    <div class="activity-time">3 hours ago</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal-container approval-modal">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h2 class="modal-title">Approval Request Details</h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <!-- Request Details -->
+                <div class="info-section">
+                    <div class="section-title">
+                        <i class="fas fa-info-circle"></i>
+                        Request Details
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Request Type</div>
+                            <div class="info-value">
+                                <span class="type-badge application">Application</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Reference ID</div>
+                            <div class="info-value">REQ-2023-849</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Submitted Date</div>
+                            <div class="info-value">Oct 24, 2023 - 10:30 AM</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Priority</div>
+                            <div class="info-value">
+                                <span class="priority-badge priority-high">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    High Priority
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Candidate Information -->
+                <div class="info-section">
+                    <div class="section-title">
+                        <i class="fas fa-user"></i>
+                        Candidate Information
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Candidate Name</div>
+                            <div class="info-value">
+                                <div class="candidate-info">
+                                    <div class="candidate-avatar">JD</div>
+                                    <div class="candidate-details">
+                                        <div class="candidate-name">John Doe</div>
+                                        <div class="candidate-id">ID: 74162</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Position Applied</div>
+                            <div class="info-value large">Senior Data Scientist</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Email</div>
+                            <div class="info-value">john.doe@example.com</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Phone</div>
+                            <div class="info-value">+1 (555) 123-4567</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="info-section">
+                    <div class="section-title">
+                        <i class="fas fa-file-alt"></i>
+                        Summary
+                    </div>
+                    <div class="summary-box">
+                        Review required for PhD credentials. Candidate has exceptional background in Machine Learning
+                        with 8+ years of experience. Recently completed doctoral research in Neural Networks from MIT.
+                        Previous roles at leading tech companies including Google AI and Microsoft Research. Seeking
+                        approval to proceed with technical assessment phase.
+                    </div>
+                </div>
+
+                <!-- Timeline -->
+                <!-- <div class="info-section">
+                    <div class="section-title">
+                        <i class="fas fa-clock"></i>
+                        Activity Timeline
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Application Submitted</div>
+                                <div class="timeline-time">Oct 24, 2023 - 10:30 AM</div>
+                                <div class="timeline-desc">Initial application received with all required documents
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Initial Screening Completed</div>
+                                <div class="timeline-time">Oct 24, 2023 - 11:15 AM</div>
+                                <div class="timeline-desc">Passed initial screening criteria</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Document Verification</div>
+                                <div class="timeline-time">Oct 24, 2023 - 02:00 PM</div>
+                                <div class="timeline-desc">PhD credentials flagged for manual review</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Pending Admin Approval</div>
+                                <div class="timeline-time">Oct 24, 2023 - 02:30 PM</div>
+                                <div class="timeline-desc">Awaiting super admin decision</div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- Attachments -->
+                <!-- <div class="info-section">
+                    <div class="section-title">
+                        <i class="fas fa-paperclip"></i>
+                        Attachments (4)
+                    </div>
+                    <div class="attachment-list">
+                        <div class="attachment-item">
+                            <div class="attachment-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="attachment-info">
+                                <div class="attachment-name">Resume_JohnDoe.pdf</div>
+                                <div class="attachment-size">2.4 MB</div>
+                            </div>
+                            <i class="fas fa-download" style="color: #6b7280;"></i>
+                        </div>
+                        <div class="attachment-item">
+                            <div class="attachment-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="attachment-info">
+                                <div class="attachment-name">PhD_Certificate_MIT.pdf</div>
+                                <div class="attachment-size">1.8 MB</div>
+                            </div>
+                            <i class="fas fa-download" style="color: #6b7280;"></i>
+                        </div>
+                        <div class="attachment-item">
+                            <div class="attachment-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="attachment-info">
+                                <div class="attachment-name">Cover_Letter.pdf</div>
+                                <div class="attachment-size">856 KB</div>
+                            </div>
+                            <i class="fas fa-download" style="color: #6b7280;"></i>
+                        </div>
+                        <div class="attachment-item">
+                            <div class="attachment-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="attachment-info">
+                                <div class="attachment-name">Research_Publications.pdf</div>
+                                <div class="attachment-size">3.2 MB</div>
+                            </div>
+                            <i class="fas fa-download" style="color: #6b7280;"></i>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- Reason for Rejection -->
+                <div class="rejection-section" id="rejectionSection" style="display: none;">
+                    <div class="rejection-header">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Reason for Rejection</span>
+                        <span class="required-badge">*</span>
+                    </div>
+                    <textarea class="rejection-textarea" id="rejectionReason"
+                        placeholder="Please provide a detailed reason for rejecting this request... This will be shared with the initiator."
+                        rows="5"></textarea>
+                    <div class="notification-checkbox">
+                        <input type="checkbox" id="sendNotification" checked>
+                        <label for="sendNotification">Send notification to initiator immediately</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <div class="footer-info">
+                    <i class="fas fa-clock"></i>
+                    Last updated 2 hours ago
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" onclick="closeModal()">
+                        <i class="fas fa-times"></i>
+                        Close
+                    </button>
+                    <button class="btn btn-reject" onclick="toggleRejection()">
+                        <i class="fas fa-times-circle"></i>
+                        Reject
+                    </button>
+                    <button class="btn btn-approve" onclick="handleApprove()">
+                        <i class="fas fa-check-circle"></i>
+                        Approve
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('detailsModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('detailsModal').classList.remove('active');
+            document.getElementById('rejectionSection').style.display = 'none';
+            document.getElementById('rejectionReason').value = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        function toggleRejection() {
+            const rejectionSection = document.getElementById('rejectionSection');
+            if (rejectionSection.style.display === 'none') {
+                rejectionSection.style.display = 'block';
+                // Scroll to rejection section
+                setTimeout(() => {
+                    rejectionSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            } else {
+                handleReject();
+            }
+        }
+
+        function handleReject() {
+            const reason = document.getElementById('rejectionReason').value.trim();
+            if (!reason) {
+                alert('Please provide a reason for rejection.');
+                return;
+            }
+
+            const sendNotification = document.getElementById('sendNotification').checked;
+
+            // Here you would handle the rejection logic
+            console.log('Rejecting with reason:', reason);
+            console.log('Send notification:', sendNotification);
+
+            alert('Request rejected successfully!');
+            closeModal();
+        }
+
+        function handleApprove() {
+            // Here you would handle the approval logic
+            console.log('Approving request');
+            alert('Request approved successfully!');
+            closeModal();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('detailsModal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/custom.js"></script>
+
+
+</body>
+
+</html>

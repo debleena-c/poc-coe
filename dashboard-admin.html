@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- IE compatibility -->
+
+    <title>Job portal</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!--font Noto sans-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="dashboard-logo">
+            <i class="fas fa-layer-group"></i>
+        </div>
+
+        <a href="dashboard-admin.html" class="dashboard-nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="exams-admin.html" class="dashboard-nav-item">
+            <i class="fas fa-clipboard-list"></i>
+            <span>Examinations</span>
+        </a>
+        <a href="manage-examiners.html" class="dashboard-nav-item">
+            <i class="fas fa-clipboard-list"></i>
+            <span>Manage Examiners</span>
+        </a>
+        <a href="interviews-admin.html" class="dashboard-nav-item">
+            <i class="fas fa-user-friends"></i>
+            <span>Interviews</span>
+        </a>
+        <a href="manage-content.html" class="dashboard-nav-item">
+            <i class="fas fa-user-friends"></i>
+            <span>Manage Contents</span>
+        </a>
+
+        <a href="#!" class="dashboard-nav-item" style="margin-top: auto;">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-main-content">
+        <!-- Top Bar -->
+        <div class="dashboard-top-bar">
+            <h1>Admin Dashboard</h1>
+            <div class="flex-grow-1 text-end d-flex align-items-center justify-content-end gap-4">
+                <span class="user-name">Alex Doe<img
+                        src="https://ui-avatars.com/api/?name=Alex+Doe&background=e0e0e0&color=666"
+                        style="width: 35px; height: 35px; border-radius: 50%; margin-left: 6px;" alt="Profile"></span>
+                <div class="notification-badge">
+                    <i class="fas fa-bell" style="font-size: 20px; color: var(--text-muted);"></i>
+                    <span class="badge"></span>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <div class="content-area">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-file-circle-exclamation"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h2>125</h2>
+                            <p>Pending Applications</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-check-to-slot"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h2>8</h2>
+                            <p>Upcoming Exam Slots</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-check-to-slot"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h2>4</h2>
+                            <p>Upcoming Interview Slots</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon yellow">
+                            <i class="fa-solid fa-hourglass-half"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h2>3</h2>
+                            <p>Results Pending</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Applications Section -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <div class="d-flex gap-2 align-items-center justify-content-between mb-4">
+                            <div>
+                                <h5>Applications</h5>
+                                <p>Review and process candidate applications.</p>
+                            </div>
+                            <select class="filter-select form-control w-50">
+                                <option>Choose Applicants</option>
+                                <option>Examiners</option>
+                                <option>Inters Administration</option>
+                                <option>Researcher</option>
+                            </select>
+                        </div>
+                        <div class="d-flex gap-1 justify-content-end flex-grow-1">
+                            <button class="btn btn-secondary btn-sm">Reject Selected</button>
+                            <button class="btn btn-primary btn-sm w-auto">Accept Selected</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table custom-table table-hover">
+                            <thead>
+                                <tr>
+                                    <th style="width: 75px;">Select</th>
+                                    <th>APPLICATION ID</th>
+                                    <th>CANDIDATE NAME</th>
+                                    <th>APPLIED ON</th>
+                                    <th>STATUS</th>
+                                    <th style="width: 260px;text-align: center;">ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="defaultCheck1">
+                                        </div>
+                                    </td>
+                                    <td>#APP-001</td>
+                                    <td>Arjun Verma</td>
+                                    <td>2023-10-25</td>
+                                    <td><span class="badge badge-pending">Pending</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <a href="#" class="btn btn-primary btn-sm btn-action w-auto">Accept</a>
+                                        <a href="#" class="btn btn-secondary btn-sm me-2 btn-action">Reject</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="defaultCheck2">
+                                        </div>
+                                    </td>
+                                    <td>#APP-002</td>
+                                    <td>Priya Singh</td>
+                                    <td>2023-10-24</td>
+                                    <td><span class="badge badge-reviewed">Reviewed</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <a href="#" class="btn btn-primary btn-sm btn-action w-auto">Accept</a>
+                                        <a href="#" class="btn btn-secondary btn-sm me-2 btn-action">Reject</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="defaultCheck3">
+                                        </div>
+                                    </td>
+                                    <td>#APP-004</td>
+                                    <td>Sneha Gupta</td>
+                                    <td>2023-10-23</td>
+                                    <td><span class="badge badge-accepted">Accepted</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <a href="#!" class="btn btn-secondary btn-sm me-2 btn-action">View Details</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="defaultCheck3">
+                                        </div>
+                                    </td>
+                                    <td>#APP-005</td>
+                                    <td>Vikram Rathore</td>
+                                    <td>2023-10-22</td>
+                                    <td><span class="badge badge-rejected">Rejected</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <a href="#!" class="btn btn-secondary btn-sm me-2 btn-action">View Details</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="defaultCheck4">
+                                        </div>
+                                    </td>
+                                    <td>#APP-001</td>
+                                    <td>Arjun Verma</td>
+                                    <td>2023-10-25</td>
+                                    <td><span class="badge badge-pending">Pending</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <a href="#" class="btn btn-primary btn-sm btn-action w-auto">Accept</a>
+                                        <a href="#" class="btn btn-secondary btn-sm me-2 btn-action">Reject</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="defaultCheck5">
+                                        </div>
+                                    </td>
+                                    <td>#APP-002</td>
+                                    <td>Priya Singh</td>
+                                    <td>2023-10-24</td>
+                                    <td><span class="badge badge-reviewed">Reviewed</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <a href="#" class="btn btn-primary btn-sm btn-action w-auto">Accept</a>
+                                        <a href="#" class="btn btn-secondary btn-sm me-2 btn-action">Reject</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="defaultCheck6">
+                                        </div>
+                                    </td>
+                                    <td>#APP-004</td>
+                                    <td>Sneha Gupta</td>
+                                    <td>2023-10-23</td>
+                                    <td><span class="badge badge-accepted">Accepted</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <a href="#!" class="btn btn-secondary btn-sm me-2 btn-action">View Details</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="defaultCheck7">
+                                        </div>
+                                    </td>
+                                    <td>#APP-001</td>
+                                    <td>Arjun Verma</td>
+                                    <td>2023-10-25</td>
+                                    <td><span class="badge badge-pending">Pending</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <a href="#" class="btn btn-primary btn-sm btn-action w-auto">Accept</a>
+                                        <a href="#" class="btn btn-secondary btn-sm me-2 btn-action">Reject</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="defaultCheck8">
+                                        </div>
+                                    </td>
+                                    <td>#APP-002</td>
+                                    <td>Priya Singh</td>
+                                    <td>2023-10-24</td>
+                                    <td><span class="badge badge-reviewed">Reviewed</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <a href="#" class="btn btn-primary btn-sm btn-action w-auto">Accept</a>
+                                        <a href="#" class="btn btn-secondary btn-sm me-2 btn-action">Reject</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="defaultCheck9">
+                                        </div>
+                                    </td>
+                                    <td>#APP-004</td>
+                                    <td>Sneha Gupta</td>
+                                    <td>2023-10-23</td>
+                                    <td><span class="badge badge-accepted">Accepted</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <a href="#!" class="btn btn-secondary btn-sm me-2 btn-action">View Details</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value=""
+                                                id="defaultCheck10">
+                                        </div>
+                                    </td>
+                                    <td>#APP-001</td>
+                                    <td>Arjun Verma</td>
+                                    <td>2023-10-25</td>
+                                    <td><span class="badge badge-pending">Pending</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <a href="#" class="btn btn-primary btn-sm btn-action w-auto">Accept</a>
+                                        <a href="#" class="btn btn-secondary btn-sm me-2 btn-action">Reject</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value=""
+                                                id="defaultCheck11">
+                                        </div>
+                                    </td>
+                                    <td>#APP-002</td>
+                                    <td>Priya Singh</td>
+                                    <td>2023-10-24</td>
+                                    <td><span class="badge badge-reviewed">Reviewed</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <a href="#" class="btn btn-primary btn-sm btn-action w-auto">Accept</a>
+                                        <a href="#" class="btn btn-secondary btn-sm me-2 btn-action">Reject</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value=""
+                                                id="defaultCheck12">
+                                        </div>
+                                    </td>
+                                    <td>#APP-004</td>
+                                    <td>Sneha Gupta</td>
+                                    <td>2023-10-23</td>
+                                    <td><span class="badge badge-accepted">Accepted</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <a href="#!" class="btn btn-secondary btn-sm me-2 btn-action">View Details</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/custom.js"></script>
+
+
+</body>
+
+</html>

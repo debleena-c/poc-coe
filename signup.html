@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- IE compatibility -->
+
+    <title>Job portal</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!--font Noto sans-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+     <header>
+        <!-- Desktop Top Bar -->
+        <div class="top-bar">
+            <div class="top-bar-content">
+                <a href="#" class="gov-link">
+                    <div class="flag-icon">
+                        <img src="images/inidan-flag.png" alt="India Flag" class="flag-image">
+                    </div>
+                    <span>Government of India</span>
+                    <i class="fas fa-external-link-alt external-link-icon"></i>
+                </a>
+                <div class="top-bar-right">
+                    <a href="#main_content" class="skip-link">Skip to Main Content</a>
+                    <div class="accessibility-tools">
+                        <button class="font-size-btn" title="Decrease font size">A-</button>
+                        <button class="font-size-btn" title="Default font size">A</button>
+                        <button class="font-size-btn" title="Increase font size">A+</button>
+                        <button class="contrast-btn" title="Toggle contrast">
+                            <i class="fas fa-adjust"></i>
+                        </button>
+                        <button class="more-btn">
+                            <i class="fas fa-universal-access"></i>
+                            More
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desktop Main Header -->
+        <div class="main-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <img src="images/national-emblem-india.png" alt="Emblem of India" class="emblem">
+                </div>
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About us</a></li>
+                        <li class="nav-item">
+                            <a href="#" class="dropdown-toggle">Citizen Services <i class="fa fa-angle-down"
+                                    aria-hidden="true"></i></a>
+                            <div class="dropdown-menu-custom">
+                                <a href="#">Browse All Services</a>
+                                <a href="#">Eligibility Checker</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="dropdown-toggle">Opportunities <i class="fa fa-angle-down"
+                                    aria-hidden="true"></i></a>
+                            <div class="dropdown-menu-custom">
+                                <a href="#">Government Jobs</a>
+                                <a href="#">Apprenticeships</a>
+                                <a href="#">Internships</a>
+                                <a href="#">Fellowships</a>
+                                <a href="#">Contractual Roles</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="dropdown-toggle">Resources <i class="fa fa-angle-down"
+                                    aria-hidden="true"></i></a>
+                            <div class="dropdown-menu-custom">
+                                <a href="#">Official Documents</a>
+                                <a href="#">Media & Publications</a>
+                                <a href="#">Reports</a>
+                                <a href="#">Learning & Preparation</a>
+                            </div>
+                        </li>
+                        <li><a href="#">Gallery</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button class="search-btn" id="desktopSearchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <a href="login.html" class="login-btn">Login</a>
+                    <a href="signup.html" class="signup-btn">Signup</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Top Bar -->
+        <div class="mobile-top-bar">
+            <div class="mobile-top-content">
+                <a href="#" class="gov-link">
+                    <div class="flag-icon">
+                        <div class="flag-stripe saffron"></div>
+                        <div class="flag-stripe white">
+                            <div class="ashoka-chakra"></div>
+                        </div>
+                        <div class="flag-stripe green"></div>
+                    </div>
+                    <span>Gov. of India</span>
+                    <i class="fas fa-external-link-alt external-link-icon"></i>
+                </a>
+                <button class="more-btn">
+                    <i class="fas fa-universal-access"></i>
+                    Accessibility
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Main Header -->
+        <div class="mobile-header">
+            <div class="mobile-header-content">
+                <div class="mobile-logo-section">
+                    <svg class="mobile-emblem" viewBox="0 0 50 50">
+                        <circle cx="25" cy="25" r="23" fill="#f8f9fa" stroke="#1a1a1a" stroke-width="1" />
+                        <path d="M25 10 L25 40 M15 25 L35 25" stroke="#1a1a1a" stroke-width="2" />
+                        <circle cx="25" cy="15" r="3" fill="#FF9933" />
+                        <circle cx="25" cy="35" r="3" fill="#138808" />
+                        <circle cx="15" cy="25" r="3" fill="#000080" />
+                        <circle cx="35" cy="25" r="3" fill="#000080" />
+                    </svg>
+                    <svg class="mobile-wave-logo" viewBox="0 0 50 50">
+                        <circle cx="25" cy="25" r="24" fill="none" stroke="#4A90E2" stroke-width="2" />
+                        <path d="M10 25 Q17 15, 25 25 T40 25" fill="none" stroke="#4A90E2" stroke-width="2" />
+                        <path d="M10 30 Q17 20, 25 30 T40 30" fill="none" stroke="#4A90E2" stroke-width="1.5" />
+                        <path d="M10 20 Q17 10, 25 20 T40 20" fill="none" stroke="#4A90E2" stroke-width="1.5" />
+                    </svg>
+                </div>
+                <div class="mobile-actions">
+                    <button class="search-btn" id="mobileSearchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="hamburger-btn" id="hamburgerBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-header">
+                <button class="close-menu-btn" id="closeMenuBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <nav>
+                <ul class="mobile-menu-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">About us</a></li>
+                    <li>
+                        <button class="mobile-dropdown-toggle">
+                            <span>Citizen Corner</span>
+                        </button>
+                        <ul class="mobile-submenu">
+                            <li><a href="#">Services</a></li>
+                            <li><a href="#">Schemes</a></li>
+                            <li><a href="#">Information</a></li>
+                            <li><a href="#">FAQs</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">Opportunities</a></li>
+                    <li>
+                        <button class="mobile-dropdown-toggle">
+                            <span>Resources</span>
+                        </button>
+                        <ul class="mobile-submenu">
+                            <li><a href="#">Documents</a></li>
+                            <li><a href="#">Downloads</a></li>
+                            <li><a href="#">Publications</a></li>
+                            <li><a href="#">Reports</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#" style="color: #7C3AED;">Login</a></li>
+                    <li><a href="#" style="color: #7C3AED;">Signup</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Search Modal -->
+        <div class="search-overlay" id="searchOverlay">
+            <div class="search-modal">
+                <div class="search-modal-header">
+                    <h3>Search</h3>
+                    <button class="close-search-btn" id="closeSearchBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="search-input-wrapper">
+                    <input type="text" class="search-input" id="searchInput"
+                        placeholder="Search for services, schemes, information..." autocomplete="off">
+                    <button class="search-submit-btn" id="searchSubmitBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="search-suggestions">
+                    <h4>Popular Searches</h4>
+                    <div class="suggestion-tags">
+                        <button class="suggestion-tag">Passport</button>
+                        <button class="suggestion-tag">Aadhaar Card</button>
+                        <button class="suggestion-tag">PAN Card</button>
+                        <button class="suggestion-tag">Voter ID</button>
+                        <button class="suggestion-tag">Driving License</button>
+                        <button class="suggestion-tag">Birth Certificate</button>
+                        <button class="suggestion-tag">Ration Card</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="row ">
+                <!-- Image Section -->
+                <div class="col-lg-6">
+                    <div class="image-section">
+                        <img src="images/group-of-interns.png" alt="Group of Interns" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+
+                <!-- Form Section -->
+                <div class="col-lg-6">
+                    <div class="form-section">
+                        <!-- Register Form -->
+                        <!-- Register Form -->
+                        <div id="registerForm" class="form-container">
+                            <h1 class="form-title">Start Your Journey With Us</h1>
+                            <p class="form-subtitle">Join our next generation of innovators by creating your intern
+                                account.</p>
+
+                            <form onsubmit="event.preventDefault();" method="post" id="signup_form">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Full Name</label>
+                                    <input type="text" name="name" id="name" class="form-control" placeholder="Enter your full name" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="mail" class="form-label">Email Address</label>
+                                    <input type="email" name="mail" id="mail" class="form-control" placeholder="you@example.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="signup_select" class="form-label">Register As</label>
+                                    <select name="signup_select" id="signup_select" class="form-control" required>
+                                        <option value="">Select your role</option>
+                                        <option value="intern">Intern</option>
+                                        <option value="examiner">Examiner</option>
+                                        <option value="admin">Admin</option>
+                                        <option value="superadmin">Super Admin</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">Password</label>
+                                    <div class="password-input-wrapper">
+                                        <input type="password" name="password" id="password" class="form-control" id="registerPassword"
+                                            placeholder="Enter a secure password" required>
+                                        <button type="button" class="password-toggle"
+                                            onclick="togglePassword('registerPassword', 'registerToggleIcon')">
+                                            <i class="far fa-eye" id="registerToggleIcon"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <a href="document-login.html" class="btn btn-primary">Create Account</a>
+
+                                <div class="divider">
+                                    <span>OR</span>
+                                </div>
+
+                                <div class="register-link">
+                                    Already have an account? <a href="login.html">Login here</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- <footer class="footer__main">
+        <div class="container">
+            <div class="footer__inner">
+                <div class="row g-4 mb-4">
+                    <div class="col-12 col-lg-4">
+                        <div>
+                            <img src="images/logo-white.png" alt="pink alpine logo" class="footer-logo mb-3">
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-4 col-lg-3">
+                        <ul class="footer__menu">
+                            <li><a href="gay-men-travel.html">Pink Alpine AG</a></li>
+                            <li><a href="#!">Muristrasse 87, 3006 Bern, Switzerland</a></li>
+                            <li><a href="mailto:info@pinkaline.lgbt">info@pinkaline.lgbt</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-12 col-sm-4 col-lg-3">
+                        <ul class="footer__menu">
+                            <li><a href="jobs.html">Jobs at Pink Alpine</a></li>
+                            <li><a href="#!">Travel Voucher</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                            <li><a href="#!">Terms & Conditions</a></li>
+                            <li><a href="#!">Privacy policy</a></li>
+                            <li><a href="#!">Imprint</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-12 col-sm-4 col-lg-2">
+                        <ul class="footer__menu">
+                            <li><a href="mailto:hello@logoipsum.com">hello@logoipsum.com</a></li>
+                            <li><a href="tel:18919891191">+1 891 989-11-91</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer__images d-flex flex-wrap align-items-center gap-2 gap-sm-4 mb-2">
+                    <span><img src="images/edelweiss.png" alt="edelweiss"></span>
+                    <span><img src="images/reisegarantie.png" alt="reisegarantie"></span>
+                    <span><img src="images/iglta.png" alt="iglta"></span>
+                </div>
+                <div class="footer__bottom">
+                    <p class="mb-0">© 2025 — Copyright</p>
+                    <div class="footer__media">
+                        <a href="https://www.facebook.com/pinkalpine" target="_blank" class="footer__media-icon"><i
+                                class="fa-brands fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/pinkalpine/" target="_blank" class="footer__media-icon"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/pink-alpine/" target="_blank" class="footer__media-icon"><i
+                                class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+    </footer> -->
+
+
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/custom.js"></script>
+
+    <script>
+        function togglePassword(inputId, iconId) {
+            const passwordInput = document.getElementById(inputId);
+            const toggleIcon = document.getElementById(iconId);
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        // function showRegister(event) {
+        //     event.preventDefault();
+        //     document.getElementById('loginForm').classList.remove('active');
+        //     document.getElementById('registerForm').classList.add('active');
+        // }
+
+        // function showLogin(event) {
+        //     event.preventDefault();
+        //     document.getElementById('registerForm').classList.remove('active');
+        //     document.getElementById('loginForm').classList.add('active');
+        // }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- IE compatibility -->
+
+    <title>Job portal</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!--font Noto sans-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="dashboard-logo">
+            <i class="fas fa-layer-group"></i>
+        </div>
+
+        <a href="dashboard-examiner.html" class="dashboard-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="exams-list.html" class="dashboard-nav-item">
+            <i class="fas fa-clipboard-list"></i>
+            <span>Assigned Exams</span>
+        </a>
+
+        <a href="interviews-list.html" class="dashboard-nav-item">
+            <i class="fas fa-user-friends"></i>
+            <span>Assigned Interviews</span>
+        </a>
+        <a href="upload-exam-marks.html" class="dashboard-nav-item">
+            <i class="fas fa-user-friends"></i>
+            <span>Upload Exam Marks</span>
+        </a>
+        <a href="upload-interview-marks.html" class="dashboard-nav-item active">
+            <i class="fas fa-user-friends"></i>
+            <span>Upload Interview Marks</span>
+        </a>
+
+        <a href="#!" class="dashboard-nav-item" style="margin-top: auto;">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-main-content">
+        <!-- Top Bar -->
+        <div class="dashboard-top-bar">
+            <h1>Examiner Dashboard</h1>
+            <div class="flex-grow-1 text-end d-flex align-items-center justify-content-end gap-4">
+                <div class="availability-toggle">
+                    <!-- <span class="availability-label">Availability:</span> -->
+                     <span class="availability-status available" id="availabilityStatus">Available</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="availabilityToggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <span class="user-name">Alex Doe<img
+                        src="https://ui-avatars.com/api/?name=Alex+Doe&background=e0e0e0&color=666"
+                        style="width: 35px; height: 35px; border-radius: 50%; margin-left: 6px;" alt="Profile"></span>
+                <div class="notification-badge">
+                    <i class="fas fa-bell" style="font-size: 20px; color: var(--text-muted);"></i>
+                    <span class="badge"></span>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content examiner-container">
+            <div class="examiner-card">
+                <h2 class="examiner-section-title">Upload Interview Marks</h2>
+
+                <div class="examiner-tabs">
+                    <button class="examiner-tab-button" data-tab="manual">Manual Entry</button>
+                    <button class="examiner-tab-button active" data-tab="bulk">Bulk Upload (CSV)</button>
+                </div>
+
+                <!-- Manual Entry Tab -->
+                <div id="manual-tab" class="tab-content">
+                    <div class="examiner-form-row">
+                        <div class="examiner-form-group">
+                            <label class="examiner-form-label">Candidate ID</label>
+                            <input type="text" class="examiner-form-input" id="candidateId"
+                                placeholder="Enter candidate ID">
+                        </div>
+                        <div class="examiner-form-group">
+                            <label class="examiner-form-label">Score</label>
+                            <input type="text" class="examiner-form-input" id="scoreInput" placeholder="Enter score">
+                        </div>
+                        <div class="examiner-form-group">
+                            <label class="examiner-form-label">Grade</label>
+                            <input type="text" class="examiner-form-input" id="gradeInput" placeholder="Enter grade">
+                        </div>
+                    </div>
+
+                    <div class="examiner-form-group">
+                        <label class="examiner-form-label">Comments</label>
+                        <textarea class="examiner-form-textarea" id="commentsInput"
+                            placeholder="Add comments..."></textarea>
+                    </div>
+
+                    <div class="examiner-form-group">
+                        <label class="examiner-form-label">Upload Evidence (Optional)</label>
+                        <div class="examiner-upload-evidence">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <div>
+                                <a href="#" class="examiner-upload-link">Upload a file</a>
+                                <span> or drag and drop</span>
+                            </div>
+                            <div class="examiner-upload-info">PNG, JPG, PDF up to 10MB</div>
+                        </div>
+                    </div>
+                    <div class="examiner-footer">
+                        <button class="examiner-btn-secondary">Save Mark</button>
+                        <button class="examiner-save-btn" id="saveMarkBtn">Submit and confirm</button>
+                    </div>
+                    <div style="clear: both;"></div>
+                </div>
+
+                <!-- Bulk Upload Tab -->
+                <div id="bulk-tab" class="tab-content active">
+                    <div class="examiner-upload-zone">
+                        <h3 class="examiner-upload-title">Upload CSV File</h3>
+                        <p class="examiner-upload-description">
+                            Drag & drop your CSV file here or click to browse. Ensure the file follows the required
+                            format.
+                            <a href="#!">Download Template</a>
+                        </p>
+                        <button class="examiner-browse-btn">Browse Files</button>
+                    </div>
+
+                    <div class="examiner-progress-section">
+                        <div class="examiner-progress-header">
+                            <span class="examiner-progress-label">Uploading and validating...</span>
+                            <span class="examiner-progress-percentage">65%</span>
+                        </div>
+                        <div class="examiner-progress-bar">
+                            <div class="examiner-progress-fill" style="width: 65%"></div>
+                        </div>
+                        <div class="examiner-file-name">marks_sem_2.csv</div>
+                    </div>
+
+                    <div class="examiner-validation-section">
+                        <h3 class="examiner-validation-title">Validation Results</h3>
+                        <table class="examiner-validation-table">
+                            <thead>
+                                <tr>
+                                    <th class="examiner-table-header">Row</th>
+                                    <th class="examiner-table-header">Error</th>
+                                    <th class="examiner-table-header">Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="examiner-table-cell examiner-error-text">3</td>
+                                    <td class="examiner-table-cell examiner-error-text">Invalid Candidate ID</td>
+                                    <td class="examiner-table-cell">'C123A' does not exist.</td>
+                                </tr>
+                                <tr>
+                                    <td class="examiner-table-cell">5</td>
+                                    <td class="examiner-table-cell">Score out of range</td>
+                                    <td class="examiner-table-cell">Score '105' is not between 0-100.</td>
+                                </tr>
+                                <tr>
+                                    <td class="examiner-table-cell examiner-error-text">12</td>
+                                    <td class="examiner-table-cell examiner-error-text">Missing value</td>
+                                    <td class="examiner-table-cell">Score column is empty.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="examiner-success-alert">
+                            <i class="fas fa-check-circle"></i>
+                            File validated successfully. No errors found.</span>
+                        </div>
+                    </div>
+
+                    <div class="examiner-footer">
+                        <button class="examiner-btn-secondary">Save Marks</button>
+                        <button class="examiner-btn-primary">Submit & Confirm</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="examiner-success-toast" id="successToast" style="display: none;">
+        <div class="examiner-success-icon"></div>
+        <div class="examiner-success-content">
+            <h6>Success</h6>
+            <p id="toastMessage">Marks uploaded successfully (10:32 AM, 24/07/2024).</p>
+        </div>
+    </div>
+
+
+
+
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/custom.js"></script>
+
+    <script>
+        // Function to show success toast
+        function showSuccessToast(message) {
+            const toast = document.getElementById('successToast');
+            const toastMessage = document.getElementById('toastMessage');
+
+            toastMessage.textContent = message;
+            toast.style.display = 'flex';
+            toast.classList.remove('examiner-toast-hide');
+            toast.classList.add('examiner-toast-show');
+
+            // Auto hide after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('examiner-toast-show');
+                toast.classList.add('examiner-toast-hide');
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 300);
+            }, 4000);
+        }
+
+        // Get current date and time
+        function getCurrentDateTime() {
+            const now = new Date();
+            const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+            const date = now.toLocaleDateString('en-GB');
+            return `${time}, ${date}`;
+        }
+
+        // Tab switching functionality
+        document.querySelectorAll('.examiner-tab-button').forEach(button => {
+            button.addEventListener('click', function () {
+                const targetTab = this.getAttribute('data-tab');
+
+                // Remove active class from all tabs and buttons
+                document.querySelectorAll('.examiner-tab-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+                // Add active class to clicked button and corresponding content
+                this.classList.add('active');
+                document.getElementById(targetTab + '-tab').classList.add('active');
+            });
+        });
+
+        // Manual Entry - Save Mark button
+        document.getElementById('saveMarkBtn').addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const candidateId = document.getElementById('candidateId').value.trim();
+            const score = document.getElementById('scoreInput').value.trim();
+            const grade = document.getElementById('gradeInput').value.trim();
+
+            // Check if all required fields are filled
+            if (candidateId === '' || score === '' || grade === '') {
+                alert('Please fill in all required fields: Candidate ID, Score, and Grade');
+                return;
+            }
+
+            const dateTime = getCurrentDateTime();
+            showSuccessToast(`Mark saved successfully (${dateTime}).`);
+
+            // Clear form fields after successful submission
+            document.getElementById('candidateId').value = '';
+            document.getElementById('scoreInput').value = '';
+            document.getElementById('gradeInput').value = '';
+            document.getElementById('commentsInput').value = '';
+        });
+
+        // Bulk Upload - Submit & Confirm button (primary button)
+        document.querySelectorAll('.examiner-btn-primary').forEach(button => {
+            button.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const dateTime = getCurrentDateTime();
+                const fileName = document.querySelector('.examiner-file-name').textContent;
+                showSuccessToast(`${fileName} uploaded successfully (${dateTime}).`);
+            });
+        });
+
+        // File upload simulation
+        document.querySelector('.examiner-browse-btn').addEventListener('click', function () {
+            alert('File browser would open here');
+        });
+
+        document.querySelector('.examiner-upload-evidence').addEventListener('click', function () {
+            alert('File browser would open here for evidence upload');
+        });
+    </script>
+
+</body>
+
+</html>

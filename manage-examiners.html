@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- IE compatibility -->
+
+    <title>Job portal</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!--font Noto sans-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="dashboard-logo">
+            <i class="fas fa-layer-group"></i>
+        </div>
+
+        <a href="dashboard-admin.html" class="dashboard-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="exams-admin.html" class="dashboard-nav-item">
+            <i class="fas fa-clipboard-list"></i>
+            <span>Examinations</span>
+        </a>
+        <a href="manage-examiners.html" class="dashboard-nav-item active">
+            <i class="fas fa-clipboard-list"></i>
+            <span>Manage Examiners</span>
+        </a>
+
+        <a href="interviews-admin.html" class="dashboard-nav-item">
+            <i class="fas fa-user-friends"></i>
+            <span>Interviews</span>
+        </a>
+        <a href="manage-content.html" class="dashboard-nav-item">
+            <i class="fas fa-user-friends"></i>
+            <span>Manage Contents</span>
+        </a>
+
+        <a href="#!" class="dashboard-nav-item" style="margin-top: auto;">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-main-content">
+        <!-- Top Bar -->
+        <div class="dashboard-top-bar">
+            <h1>Admin Dashboard</h1>
+            <div class="flex-grow-1 text-end d-flex align-items-center justify-content-end gap-4">
+                <span class="user-name">Alex Doe<img
+                        src="https://ui-avatars.com/api/?name=Alex+Doe&background=e0e0e0&color=666"
+                        style="width: 35px; height: 35px; border-radius: 50%; margin-left: 6px;" alt="Profile"></span>
+                <div class="notification-badge">
+                    <i class="fas fa-bell" style="font-size: 20px; color: var(--text-muted);"></i>
+                    <span class="badge"></span>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <div class="content-area">
+                <div class="examlist__card mb-4">
+                    <div class="section-header d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h5>Manage Examiners</h5>
+                            <p class="card-subtitle">Add, view, and manage examiner details.</p>
+                        </div>
+                        <button class="btn-primary w-auto" onclick="openModal()">
+                            <i class="fas fa-plus"></i>
+                            Add New Examiner
+                        </button>
+                    </div>
+
+                    <div class="filters">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search by name or department..." class="form-control">
+                        </div>
+                        <select class="filter-select form-control">
+                            <option>All Departments</option>
+                            <option>Physical Education</option>
+                            <option>General Administration</option>
+                            <option>Medical Unit</option>
+                        </select>
+                        <select class="filter-select form-control">
+                            <option>Any Status</option>
+                            <option>Available</option>
+                            <option>Unavailable</option>
+                            <option>On Leave</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="examiners-table table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>NAME</th>
+                                    <th>DEPARTMENT</th>
+                                    <th>CONTACT INFORMATION</th>
+                                    <th>AVAILABILITY STATUS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight: 600;">Dr. Rajesh Kumar</td>
+                                    <td>Physical Education</td>
+                                    <td>rajesh.k@gov.in</td>
+                                    <td><span class="badge badge-available">Available</span></td>
+                                    <td>
+                                        <button type="button" class="btn btn-outline-secondary w-auto px-2 py-1">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-outline-primary w-auto px-2 py-1">
+                                            <i class="fa-regular fa-pen-to-square"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-outline-danger px-2 py-1">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">Sunita Sharma</td>
+                                    <td>General Administration</td>
+                                    <td>sunita.s@gov.in</td>
+                                    <td><span class="badge badge-available">Available</span></td>
+                                    <td>
+                                        <button type="button" class="btn btn-outline-secondary w-auto px-2 py-1">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-outline-primary w-auto px-2 py-1">
+                                            <i class="fa-regular fa-pen-to-square"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-outline-danger px-2 py-1">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">Amit Patel</td>
+                                    <td>Medical Unit</td>
+                                    <td>amit.p@gov.in</td>
+                                    <td><span class="badge badge-leave">Unavailable</span></td>
+                                    <td>
+                                        <button type="button" class="btn btn-outline-secondary w-auto px-2 py-1">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-outline-primary w-auto px-2 py-1">
+                                            <i class="fa-regular fa-pen-to-square"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-outline-danger px-2 py-1">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">Meena Kumari</td>
+                                    <td>Physical Education</td>
+                                    <td>meena.k@gov.in</td>
+                                    <td><span class="badge badge-leave">Unavailable</span></td>
+                                    <td>
+                                        <button type="button" class="btn btn-outline-secondary w-auto px-2 py-1">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-outline-primary w-auto px-2 py-1">
+                                            <i class="fa-regular fa-pen-to-square"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-outline-danger px-2 py-1">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">Vikram Singh</td>
+                                    <td>General Administration</td>
+                                    <td>vikram.s@gov.in</td>
+                                    <td><span class="badge badge-available">Available</span></td>
+                                    <td>
+                                        <button type="button" class="btn btn-outline-secondary w-auto px-2 py-1">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-outline-primary w-auto px-2 py-1">
+                                            <i class="fa-regular fa-pen-to-square"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-outline-danger px-2 py-1">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div id="examinerModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">Add New Examiner</h2>
+                    <button class="close-btn" onclick="closeModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="examinerForm">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="form-label">Name of Examiner <span class="required">*</span></label>
+                            <input type="text" class="form-input" placeholder="Enter examiner's full name" required>
+                        </div>
+
+                        <!-- <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Email <span class="required">*</span></label>
+                                <input type="email" class="form-input" placeholder="email@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone Number <span class="required">*</span></label>
+                                <input type="tel" class="form-input" placeholder="+91 98765 43210" required>
+                            </div>
+                        </div> -->
+
+                        <div class="form-group">
+                            <label class="form-label">Department <span class="required">*</span></label>
+                            <select class="form-select" required>
+                                <option value="">Select department</option>
+                                <option>Physical Education</option>
+                                <option>General Administration</option>
+                                <option>Medical Unit</option>
+                                <option>Technical Department</option>
+                                <option>HR Department</option>
+                            </select>
+                        </div>
+
+                        <!-- <div class="form-group">
+                            <label class="form-label">Designation</label>
+                            <input type="text" class="form-input" placeholder="e.g., Senior Officer, Professor">
+                        </div> -->
+
+                        <div class="form-group">
+                            <label class="form-label">Availability Status <span class="required">*</span></label>
+                            <select class="form-select" required>
+                                <option value="">Select status</option>
+                                <option value="available" selected>Available</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Available From Date</label>
+                                <input type="date" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Available Until Date</label>
+                                <input type="date" class="form-input">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Preferred Time Slot Start</label>
+                                <input type="time" class="form-input">
+                                <div class="form-helper">Earliest available time</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Preferred Time Slot End</label>
+                                <input type="time" class="form-input">
+                                <div class="form-helper">Latest available time</div>
+                            </div>
+                        </div>
+
+                        <!-- <div class="form-group">
+                            <label class="form-label">Specialization/Expertise</label>
+                            <input type="text" class="form-input"
+                                placeholder="e.g., Physical Training, Medical Screening">
+                        </div> -->
+
+                        <div class="form-group">
+                            <label class="form-label">Additional Notes</label>
+                            <textarea class="form-textarea"
+                                placeholder="Any additional information about the examiner..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary">Save Examiner</button>
+                        <button type="submit" class="btn-primary w-auto">
+                            <i class="fas fa-save"></i>
+                            Send for approval
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script>
+            function openModal() {
+                document.getElementById('examinerModal').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                document.getElementById('examinerModal').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+
+            // Close modal when clicking outside
+            document.getElementById('examinerModal').addEventListener('click', function (e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+
+            // Show success toast
+            function showSuccessToast(title, message) {
+                // Create toast element
+                const toast = document.createElement('div');
+                toast.className = 'toast success';
+                toast.innerHTML = `
+                <div class="toast-icon">
+                    <i class="fas fa-check-circle" style="font-size: 20px;"></i>
+                </div>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close" onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+
+                // Add to body
+                document.body.appendChild(toast);
+
+                // Trigger animation
+                setTimeout(() => {
+                    toast.classList.add('show');
+                }, 10);
+
+                // Auto remove after 4 seconds
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 300);
+                }, 4000);
+            }
+
+            // Handle form submission
+            document.getElementById('examinerForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Close modal
+                closeModal();
+
+                // Reset form
+                this.reset();
+
+                // Show success toast
+                showSuccessToast('Success!', 'New examiner has been added successfully.');
+            });
+
+            // Close modal on Escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+        </script>
+
+
+
+        <script src="js/bootstrap.min.js"></script>
+        <script src="js/bootstrap.bundle.min.js"></script>
+        <script src="js/jquery-3.7.1.min.js"></script>
+        <script src="js/custom.js"></script>
+
+
+</body>
+
+</html>

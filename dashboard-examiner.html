@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- IE compatibility -->
+
+    <title>Job portal</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!--font Noto sans-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="dashboard-logo">
+            <i class="fas fa-layer-group"></i>
+        </div>
+
+        <a href="dashboard-examiner.html" class="dashboard-nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="exams-list.html" class="dashboard-nav-item">
+            <i class="fas fa-clipboard-list"></i>
+            <span>Assigned Exams</span>
+        </a>
+
+        <a href="interviews-list.html" class="dashboard-nav-item">
+            <i class="fas fa-user-friends"></i>
+            <span>Assigned Interviews</span>
+        </a>
+        <a href="upload-exam-marks.html" class="dashboard-nav-item">
+            <i class="fas fa-user-friends"></i>
+            <span>Upload Exam Marks</span>
+        </a>
+        <a href="upload-interview-marks.html" class="dashboard-nav-item">
+            <i class="fas fa-user-friends"></i>
+            <span>Upload Interview Marks</span>
+        </a>
+
+        <a href="#!" class="dashboard-nav-item" style="margin-top: auto;">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-main-content">
+        <!-- Top Bar -->
+        <div class="dashboard-top-bar">
+            <h1>Examiner Dashboard</h1>
+            <div class="flex-grow-1 text-end d-flex align-items-center justify-content-end gap-4">
+                <div class="availability-toggle">
+                    <!-- <span class="availability-label">Availability:</span> -->
+                     <span class="availability-status available" id="availabilityStatus">Available</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="availabilityToggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <span class="user-name">Alex Doe<img
+                        src="https://ui-avatars.com/api/?name=Alex+Doe&background=e0e0e0&color=666"
+                        style="width: 35px; height: 35px; border-radius: 50%; margin-left: 6px;" alt="Profile"></span>
+                <div class="notification-badge">
+                    <i class="fas fa-bell" style="font-size: 20px; color: var(--text-muted);"></i>
+                    <span class="badge"></span>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Top Grid -->
+            <div class="dashboard-grid mb-4">
+                <!-- Recent Notifications -->
+                <div class="card dashboard-card">
+                    <h2 class="card-title">Recent Notifications</h2>
+                    <div class="notification-item">
+                        <div class="notification-icon-box">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>New assignment: Physics Practical Exam</h4>
+                            <p>Oct 26, 2023, 08:00 AM — Main Hall</p>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-icon-box">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>Interview slot assigned</h4>
+                            <p>Oct 27, 2023, 11:00 AM — Room 102</p>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notification-icon-box">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>Pending evaluations: 3</h4>
+                            <p>Chemistry Viva Voce</p>
+                        </div>
+                    </div>
+                    <a href="#!" class="view-all-link">View All Notifications</a>
+                </div>
+            </div>
+
+            <!-- Assigned Exams -->
+            <div class="card dashboard-card" style="margin-bottom: 2rem;">
+                <h2 class="card-title">Assigned Exams</h2>
+                <div class="table-container">
+                    <table class="assigned-tasks-table">
+                        <thead>
+                            <tr>
+                                <th>TITLE</th>
+                                <th>DATE & TIME</th>
+                                <th>VENUE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Physics Practical Exam</td>
+                                <td>Oct 26, 2023, 09:00 AM</td>
+                                <td>Main Hall</td>
+                                <td><span class="status-badge">Sent to email</span></td>
+                            </tr>
+                            <tr>
+                                <td>Chemistry Viva Voce</td>
+                                <td>Oct 27, 2023, 11:00 AM</td>
+                                <td>Room 102</td>
+                                <td><span class="status-badge">Sent to email</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Assigned Interviews -->
+            <div class="card dashboard-card" style="margin-bottom: 2rem;">
+                <h2 class="card-title">Assigned Interviews</h2>
+                <div class="table-container">
+                    <table class="assigned-tasks-table">
+                        <thead>
+                            <tr>
+                                <th>TITLE</th>
+                                <th>DATE & TIME</th>
+                                <th>VENUE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Physics Practical Exam</td>
+                                <td>Oct 26, 2023, 09:00 AM</td>
+                                <td>Main Hall</td>
+                                <td><span class="status-badge">Sent to email</span></td>
+                            </tr>
+                            <tr>
+                                <td>Chemistry Viva Voce</td>
+                                <td>Oct 27, 2023, 11:00 AM</td>
+                                <td>Room 102</td>
+                                <td><span class="status-badge">Sent to email</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Toggle availability status
+        const availabilityToggle = document.getElementById('availabilityToggle');
+        const availabilityStatus = document.getElementById('availabilityStatus');
+
+        availabilityToggle.addEventListener('change', function () {
+            if (this.checked) {
+                availabilityStatus.textContent = 'Available';
+                availabilityStatus.classList.remove('unavailable');
+                availabilityStatus.classList.add('available');
+            } else {
+                availabilityStatus.textContent = 'Unavailable';
+                availabilityStatus.classList.remove('available');
+                availabilityStatus.classList.add('unavailable');
+            }
+        });
+    </script>
+
+
+
+
+
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/custom.js"></script>
+
+
+</body>
+
+</html>

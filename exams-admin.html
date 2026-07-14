@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- IE compatibility -->
+
+    <title>Job portal</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!--font Noto sans-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="dashboard-logo">
+            <i class="fas fa-layer-group"></i>
+        </div>
+
+        <a href="dashboard-admin.html" class="dashboard-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="exams-admin.html" class="dashboard-nav-item active">
+            <i class="fas fa-clipboard-list"></i>
+            <span>Examinations</span>
+        </a>
+        <a href="manage-examiners.html" class="dashboard-nav-item">
+            <i class="fas fa-clipboard-list"></i>
+            <span>Manage Examiners</span>
+        </a>
+
+        <a href="interviews-admin.html" class="dashboard-nav-item">
+            <i class="fas fa-user-friends"></i>
+            <span>Interviews</span>
+        </a>
+        <a href="manage-content.html" class="dashboard-nav-item">
+            <i class="fas fa-user-friends"></i>
+            <span>Manage Contents</span>
+        </a>
+
+        <a href="#!" class="dashboard-nav-item" style="margin-top: auto;">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-main-content">
+        <!-- Top Bar -->
+        <div class="dashboard-top-bar">
+            <h1>Admin Dashboard</h1>
+            <div class="flex-grow-1 text-end d-flex align-items-center justify-content-end gap-4">
+                <span class="user-name">Alex Doe<img
+                        src="https://ui-avatars.com/api/?name=Alex+Doe&background=e0e0e0&color=666"
+                        style="width: 35px; height: 35px; border-radius: 50%; margin-left: 6px;" alt="Profile"></span>
+                <div class="notification-badge">
+                    <i class="fas fa-bell" style="font-size: 20px; color: var(--text-muted);"></i>
+                    <span class="badge"></span>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <div class="content-area">
+                <!-- <div class="examlist__card mb-4">
+                    <div class="section-header d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h5>Manage Examiners</h5>
+                            <p class="card-subtitle">Add, view, and manage examiner details.</p>
+                        </div>
+                        <button class="btn-primary w-auto" onclick="openModal()">
+                            <i class="fas fa-plus"></i>
+                            Add New Examiner
+                        </button>
+                    </div>
+
+                    <div class="filters">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search by name or department..." class="form-control">
+                        </div>
+                        <select class="filter-select form-control">
+                            <option>All Departments</option>
+                            <option>Physical Education</option>
+                            <option>General Administration</option>
+                            <option>Medical Unit</option>
+                        </select>
+                        <select class="filter-select form-control">
+                            <option>Any Status</option>
+                            <option>Available</option>
+                            <option>Unavailable</option>
+                            <option>On Leave</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="examiners-table">
+                            <thead>
+                                <tr>
+                                    <th>NAME</th>
+                                    <th>DEPARTMENT</th>
+                                    <th>CONTACT INFORMATION</th>
+                                    <th>AVAILABILITY STATUS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight: 600;">Dr. Rajesh Kumar</td>
+                                    <td>Physical Education</td>
+                                    <td>rajesh.k@gov.in</td>
+                                    <td><span class="badge badge-available">Available</span></td>
+                                    <td>
+                                        <a href="#" class="action-link">View Profile</a>
+                                        <a href="#" class="action-link">Edit</a>
+                                        <a href="#" class="action-link remove">Remove</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">Sunita Sharma</td>
+                                    <td>General Administration</td>
+                                    <td>sunita.s@gov.in</td>
+                                    <td><span class="badge badge-available">Available</span></td>
+                                    <td>
+                                        <a href="#" class="action-link">View Profile</a>
+                                        <a href="#" class="action-link">Edit</a>
+                                        <a href="#" class="action-link remove">Remove</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">Amit Patel</td>
+                                    <td>Medical Unit</td>
+                                    <td>amit.p@gov.in</td>
+                                    <td><span class="badge badge-unavailable">Unavailable</span></td>
+                                    <td>
+                                        <a href="#" class="action-link">View Profile</a>
+                                        <a href="#" class="action-link">Edit</a>
+                                        <a href="#" class="action-link remove">Remove</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">Meena Kumari</td>
+                                    <td>Physical Education</td>
+                                    <td>meena.k@gov.in</td>
+                                    <td><span class="badge badge-leave">On Leave</span></td>
+                                    <td>
+                                        <a href="#" class="action-link">View Profile</a>
+                                        <a href="#" class="action-link">Edit</a>
+                                        <a href="#" class="action-link remove">Remove</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">Vikram Singh</td>
+                                    <td>General Administration</td>
+                                    <td>vikram.s@gov.in</td>
+                                    <td><span class="badge badge-available">Available</span></td>
+                                    <td>
+                                        <a href="#" class="action-link">View Profile</a>
+                                        <a href="#" class="action-link">Edit</a>
+                                        <a href="#" class="action-link remove">Remove</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div> -->
+                <div class="section-card">
+                    <div class="mb-4">
+                        <div class="section-header"
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <div>
+                                <h5 style="margin: 0;">Exam Slots</h5>
+                                <p class="text-muted" style="font-size: 12px; margin: 4px 0 0 0;">Schedule and
+                                    manage
+                                    examination time slots.</p>
+                            </div>
+                            <button class="btn-primary w-auto" onclick="openModal()">Create Exam</button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="custom-table table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>EXAM TITLE</th>
+                                        <th>Examiner</th>
+                                        <th>DATE & TIME</th>
+                                        <th>VENUE</th>
+                                        <th>CANDIDATES</th>
+                                        <th>STATUS</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="font-weight: 600;">Physical Endurance Test -A</td>
+                                        <td>Mr. Suresh Ojha</td>
+                                        <td>2023-12-01, 09:00 AM</td>
+                                        <td>Main Ground</td>
+                                        <td>50/50</td>
+                                        <td>
+                                            <span class="badge badge-upcoming">Waiting for approval</span>
+
+                                        </td>
+                                        <td>
+                                            <button type="button" class="btn btn-outline-primary w-auto px-2 py-1">
+                                                <i class="fa-regular fa-pen-to-square"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-outline-danger px-2 py-1">
+                                                <i class="fa-solid fa-xmark"></i>
+                                            </button>
+                                            <!-- <button type="button" class="btn btn-outline-info px-2 py-1">
+                                                <i class="fa-solid fa-share"></i>
+                                            </button> -->
+                                            <button type="button" class="btn btn-outline-primary w-auto px-2 py-1"
+                                                disabled>
+                                                Publish</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: 600;">Written Exam - Batch I</td>
+                                        <td>Miss. Parmoita Das</td>
+                                        <td>2023-11-25, 10:00 AM</td>
+                                        <td>Hall-1</td>
+                                        <td>100/100</td>
+                                        <td>
+                                            <span class="badge badge-completed">Approved</span>
+                                        </td>
+                                        <td>
+                                            <button type="button" class="btn btn-outline-primary w-auto px-2 py-1">
+                                                <i class="fa-regular fa-pen-to-square"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-outline-danger px-2 py-1">
+                                                <i class="fa-solid fa-xmark"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-outline-primary w-auto px-2 py-1">
+                                                Publish</button>
+                                            <!-- <button type="button" class="btn btn-outline-info px-2 py-1">
+                                                <i class="fa-solid fa-share"></i>
+                                            </button> -->
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="font-weight: 600;">Physical Endurance Test -B</td>
+                                        <td>Mrs. Aishika Chakraborty</td>
+                                        <td>2023-12-02, 09:00 AM</td>
+                                        <td>Main Ground</td>
+                                        <td>48/50</td>
+                                        <td>
+                                            <span class="badge badge-pending">Unapproved</span>
+                                            
+                                        </td>
+                                        <td>
+                                            <button type="button" class="btn btn-outline-primary w-auto px-2 py-1">
+                                                <i class="fa-regular fa-pen-to-square"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-outline-danger px-2 py-1">
+                                                <i class="fa-solid fa-xmark"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-outline-primary w-auto px-2 py-1"
+                                                disabled>
+                                                Publish</button>
+                                            <!-- <button type="button" class="btn btn-outline-info px-2 py-1">
+                                                <i class="fa-solid fa-share"></i>
+                                            </button> -->
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <div class="section-header">
+                        <div class="d-flex gap-2 align-items-center justify-content-between mb-4">
+                            <div>
+                                <h5>Exams Applications</h5>
+                                <p>Review and process Exams.</p>
+                            </div>
+                            <select class="filter-select form-control w-50">
+                                <option>Choose Exam</option>
+                                <option>Physics (batch 1)</option>
+                                <option>Psychology (batch 2)</option>
+                                <option>Mathematics (batch 1)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table custom-table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>APPLICATION ID</th>
+                                    <th>CANDIDATE NAME</th>
+                                    <th>APPLIED ON</th>
+                                    <th>STATUS</th>
+                                    <th style="width: 260px;text-align: center;">ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#APP-001</td>
+                                    <td>Arjun Verma</td>
+                                    <td>2023-10-25</td>
+                                    <td><span class="badge badge-pending">Unapproved</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <button type="button"
+                                            class="btn btn-secondary btn-sm me-2 btn-action">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#APP-002</td>
+                                    <td>Priya Singh</td>
+                                    <td>2023-10-24</td>
+                                    <td><span class="badge badge-pending">Unapproved</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <button type="button"
+                                            class="btn btn-secondary btn-sm me-2 btn-action">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#APP-004</td>
+                                    <td>Sneha Gupta</td>
+                                    <td>2023-10-23</td>
+                                    <td><span class="badge badge-completed">Approved</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <button type="button"
+                                            class="btn btn-primary btn-sm btn-action w-auto">Publish</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#APP-005</td>
+                                    <td>Vikram Rathore</td>
+                                    <td>2023-10-22</td>
+                                    <td><span class="badge badge-upcoming">Waiting for approval</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <button type="button" class="btn btn-primary btn-sm btn-action w-auto"
+                                            disabled>Publish</button>
+                                        <button type="button"
+                                            class="btn btn-secondary btn-sm me-2 btn-action">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#APP-001</td>
+                                    <td>Arjun Verma</td>
+                                    <td>2023-10-25</td>
+                                    <td><span class="badge badge-pending">Unapproved</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <button type="button"
+                                            class="btn btn-secondary btn-sm me-2 btn-action">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#APP-002</td>
+                                    <td>Priya Singh</td>
+                                    <td>2023-10-24</td>
+                                    <td><span class="badge badge-upcoming">Waiting for approval</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <button type="button" class="btn btn-primary btn-sm btn-action w-auto"
+                                            disabled>Publish</button>
+                                        <button type="button"
+                                            class="btn btn-secondary btn-sm me-2 btn-action">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#APP-004</td>
+                                    <td>Sneha Gupta</td>
+                                    <td>2023-10-23</td>
+                                    <td><span class="badge badge-completed">Approved</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <button type="button"
+                                            class="btn btn-primary btn-sm btn-action w-auto">Publish</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#APP-001</td>
+                                    <td>Arjun Verma</td>
+                                    <td>2023-10-25</td>
+                                    <td><span class="badge badge-upcoming">Waiting for approval</span></td>
+                                    <td style="width: 260px;display: flex;justify-content: center;gap: 10px;">
+                                        <button type="button" class="btn btn-primary btn-sm btn-action w-auto"
+                                            disabled>Publish</button>
+                                        <button type="button"
+                                            class="btn btn-secondary btn-sm me-2 btn-action">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Exam Management -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                            <div>
+                                <h5>Exam Management</h5>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="grid-2">
+                        <!-- Assign Examiners -->
+                        <div class="section-card">
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <h6 class="mb-3">Assign Examiners</h6>
+                                        <p class="text-muted" style="font-size: 12px;">Assign examiners to a specific
+                                            slot.
+                                        </p>
+                                    </div>
+                                    <div class="search-box w-50" bis_skin_checked="1">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" placeholder="Search by name or department..."
+                                            class="form-control">
+                                    </div>
+                                </div>
+
+                                <select class="form-select mb-3">
+                                    <option>Physical Endurance Test - A (Dec 1)</option>
+                                </select>
+
+                                <div class="d-flex justify-content-between align-items-center mb-2 p-2 border rounded">
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 13px;">Rajesh Kumar</div>
+                                        <div style="font-size: 11px; color: #6b7280;">Dept. of Physical Ed.</div>
+                                    </div>
+                                    <span class="badge badge-assigned">Assigned</span>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mb-2 p-2 border rounded"
+                                    style="font-size: 14px;">
+                                    <div>
+                                        <div style="font-weight: 600;">Sunita Sharma</div>
+                                        <div style="color: #6b7280;">Dept. of Physical Ed.</div>
+                                    </div>
+                                    <button class="btn btn-secondary" style="padding: 6px 15px;">Assign</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Admit Cards -->
+                        <div class="section-card">
+                            <div class="mb-4">
+                                <h6 class="mb-3">Admit Cards</h6>
+                                <p class="text-muted" style="font-size: 14px;">Generate and send admit cards.</p>
+
+                                <select class="form-select mb-3">
+                                    <option>Physical Endurance Test - A (Dec 1)</option>
+                                </select>
+
+                                <div class="text-center p-3 bg-light rounded">
+                                    <!-- <div style="font-size: 24px; font-weight: 700; color: #16a34a;">50 / 50 Admit Cards
+                                        Generated</div> -->
+                                    <div style="font-size: 14px; color: #6b7280; margin-top: 4px;">Sent via Email on
+                                        2023-11-20</div>
+                                    <button class="btn btn-primary w-auto mt-2">Generate Admit</button>
+                                    <!-- <button class="btn btn-secondary mt-2">Download Admit</button> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cut-off & Results -->
+                    <div class="section-card">
+                        <h6 class="mb-3">Cut-off & Results</h6>
+                        <p class="text-muted" style="font-size: 12px;">Set scores, upload marks, and publish results.
+                        </p>
+
+                        <div class="mb-3">
+                            <label style="font-size: 14px; font-weight: 600; display: block; margin-bottom: 8px;">Set
+                                Cut-off Score (Written Exam - Batch I)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" value="75">
+                                <button class="btn-primary w-auto">Save</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label
+                                style="font-size: 14px; font-weight: 600; display: block; margin-bottom: 8px;">Qualified
+                                Candidates List (85/100)</label>
+                            <div style="font-size: 14px; color: #374151;">
+                                <div class="py-1">#APP-004 - Sneha Gupta</div>
+                                <div class="py-1">#APP-007 - Rohan Mehra</div>
+                                <div class="py-1">#APP-012 - Anjali Desai</div>
+                                <div class="py-1">#APP-016 - Karan Singh</div>
+                            </div>
+                            <button class="btn btn-secondary w-auto mt-3">Send for approval</button>
+                            <button class="btn btn-primary w-auto mt-3">Publish Exam Results</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div id="examinerModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">Add Exam</h2>
+                    <button class="close-btn" onclick="closeModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="examinerForm">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="form-label">Examination<span class="required">*</span></label>
+                            <input type="text" class="form-input" placeholder="Enter Exam Name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Preferred Time Slot Start</label>
+                                <input type="time" class="form-input">
+                                <div class="form-helper">Earliest available time</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Preferred Time Slot End</label>
+                                <input type="time" class="form-input">
+                                <div class="form-helper">Latest available time</div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Exam Date</label>
+                                <input type="date" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Venue<span class="required">*</span></label>
+                                <input type="text" class="form-input" placeholder="Enter Exam Venue" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Additional Notes</label>
+                            <textarea class="form-textarea"
+                                placeholder="Any additional information about the examiner..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary">Save Exam</button>
+                        <button type="submit" class="btn-primary w-auto">
+                            <i class="fas fa-save"></i>
+                            Send for approval
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script>
+            function openModal() {
+                document.getElementById('examinerModal').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                document.getElementById('examinerModal').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+
+            // Close modal when clicking outside
+            document.getElementById('examinerModal').addEventListener('click', function (e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+
+            // Show success toast
+            function showSuccessToast(title, message) {
+                // Create toast element
+                const toast = document.createElement('div');
+                toast.className = 'toast success';
+                toast.innerHTML = `
+                <div class="toast-icon">
+                    <i class="fas fa-check-circle" style="font-size: 20px;"></i>
+                </div>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close" onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+
+                // Add to body
+                document.body.appendChild(toast);
+
+                // Trigger animation
+                setTimeout(() => {
+                    toast.classList.add('show');
+                }, 10);
+
+                // Auto remove after 4 seconds
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 300);
+                }, 4000);
+            }
+
+            // Handle form submission
+            document.getElementById('examinerForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Close modal
+                closeModal();
+
+                // Reset form
+                this.reset();
+
+                // Show success toast
+                showSuccessToast('Success!', 'New examiner has been added successfully.');
+            });
+
+            // Close modal on Escape key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+        </script>
+
+
+
+        <script src="js/bootstrap.min.js"></script>
+        <script src="js/bootstrap.bundle.min.js"></script>
+        <script src="js/jquery-3.7.1.min.js"></script>
+        <script src="js/custom.js"></script>
+
+
+</body>
+
+</html>

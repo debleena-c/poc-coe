@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- IE compatibility -->
+
+    <title>Job portal</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!--font Noto sans-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="dashboard-logo">
+            <i class="fas fa-layer-group"></i>
+        </div>
+
+        <a href="dashboard-intern.html" class="dashboard-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="jobs-list.html" class="dashboard-nav-item active">
+            <i class="fas fa-chart-bar"></i>
+            <span>Jobs</span>
+        </a>
+        <a href="exams.html" class="dashboard-nav-item">
+            <i class="fas fa-clipboard-list"></i>
+            <span>Exams</span>
+        </a>
+
+        <a href="interviews.html" class="dashboard-nav-item">
+            <i class="fas fa-user-friends"></i>
+            <span>Interviews</span>
+        </a>
+
+        <a href="#!" class="dashboard-nav-item">
+            <i class="fas fa-question-circle"></i>
+            <span>Support</span>
+        </a>
+
+        <a href="#!" class="dashboard-nav-item" style="margin-top: auto;">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-main-content">
+        <!-- Top Bar -->
+        <div class="dashboard-top-bar">
+            <h1>Intern Dashboard</h1>
+            <div class="flex-grow-1 text-end d-flex align-items-center justify-content-end gap-4">
+                <span class="user-name">Alex Doe<img
+                        src="https://ui-avatars.com/api/?name=Alex+Doe&background=e0e0e0&color=666"
+                        style="width: 35px; height: 35px; border-radius: 50%; margin-left: 6px;" alt="Profile"></span>
+                <div class="notification-badge">
+                    <i class="fas fa-bell" style="font-size: 20px; color: var(--text-muted);"></i>
+                    <span class="badge"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jobs Content -->
+        <div class="jobs-content application-container">
+            <div class="jobs-header d-flex gap-4 align-items-baseline mb-4">
+                <a href="jobs-list.html" style="color: #000;"><i class="fa-solid fa-arrow-left"></i></a>
+                <div>
+                    <h1 class="mb-2">Software Engineer Job</h1>
+                    <p class="form-subtitle">Innovatech Solutions - Kolkata, India</p>
+                </div>
+            </div>
+
+
+            <div class="progress-section">
+                <div class="progress-label">Application Progress: 25% Complete</div>
+                <div class="progress">
+                    <div class="progress-bar" role="progressbar" style="width: 25%"></div>
+                </div>
+            </div>
+
+            <!-- Personal Information Section -->
+            <div class="form-section">
+                <h2 class="section-title">Personal Information</h2>
+                <form id="applicationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="firstName">First Name</label>
+                            <input type="text" id="firstName" class="form-control" value="Jane" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="lastName">Last Name</label>
+                            <input type="text" id="lastName" class="form-control" value="Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" value="jane.doe@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="(123) 456-7890" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="linkedin">LinkedIn Profile (Optional)</label>
+                        <input type="url" id="linkedin" class="form-control"
+                            placeholder="https://linkedin.com/in/yourprofile">
+                    </div>
+                </form>
+            </div>
+
+            <!-- Educational Background Section -->
+            <div class="form-section">
+                <h2 class="section-title">Educational Background</h2>
+                <form>
+                    <div class="form-group">
+                        <label class="form-label" for="university">University / Institution</label>
+                        <input type="text" id="university" class="form-control" placeholder="e.g. Stanford University"
+                            required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="degree">Degree</label>
+                            <input type="text" id="degree" class="form-control" placeholder="e.g. Bachelor of Science"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="fieldOfStudy">Field of Study</label>
+                            <input type="text" id="fieldOfStudy" class="form-control"
+                                placeholder="e.g. Computer Science" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="graduationDate">Graduation Date</label>
+                        <input type="month" id="graduationDate" class="form-control" required>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Attachments Section -->
+            <div class="form-section">
+                <h2 class="section-title">Attachments</h2>
+
+                <div class="form-group">
+                    <label class="form-label">Resume / CV</label>
+                    <div class="file-upload-area" onclick="document.getElementById('resumeInput').click()">
+                        <input type="file" id="resumeInput" class="file-input" accept=".pdf,.doc,.docx,.txt"
+                            onchange="handleFileSelect(event, 'resumeFileName')">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="upload-text"><strong>Click to upload</strong> or drag and drop</div>
+                        <div class="upload-hint">PDF, DOC, DOCX or TXT (MAX. 5MB)</div>
+                        <div id="resumeFileName" style="margin-top: 1rem; color: #2B7FFF; font-weight: 500;"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Cover Letter (Optional)</label>
+                    <div class="file-upload-area" onclick="document.getElementById('coverLetterInput').click()">
+                        <input type="file" id="coverLetterInput" class="file-input" accept=".pdf,.doc,.docx,.txt"
+                            onchange="handleFileSelect(event, 'coverLetterFileName')">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="upload-text"><strong>Click to upload</strong> or drag and drop</div>
+                        <div class="upload-hint">PDF, DOC, DOCX or TXT (MAX. 5MB)</div>
+                        <div id="coverLetterFileName" style="margin-top: 1rem; color: #2B7FFF; font-weight: 500;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="button" class="btn btn-draft" onclick="saveDraft()">Save as Draft</button>
+                <button type="submit" class="signup-btn" onclick="submitApplication()">Submit Application</button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/custom.js"></script>
+
+    <script>
+        // File upload handling
+        function handleFileSelect(event, fileNameElementId) {
+            const file = event.target.files[0];
+            const fileNameElement = document.getElementById(fileNameElementId);
+
+            if (file) {
+                // Validate file size (5MB max)
+                const maxSize = 5 * 1024 * 1024;
+                if (file.size > maxSize) {
+                    alert('File size exceeds 5MB. Please choose a smaller file.');
+                    event.target.value = '';
+                    return;
+                }
+
+                fileNameElement.textContent = '✓ ' + file.name;
+                updateProgress();
+            }
+        }
+
+        // Drag and drop functionality
+        document.querySelectorAll('.file-upload-area').forEach(area => {
+            area.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                area.classList.add('drag-over');
+            });
+
+            area.addEventListener('dragleave', () => {
+                area.classList.remove('drag-over');
+            });
+
+            area.addEventListener('drop', (e) => {
+                e.preventDefault();
+                area.classList.remove('drag-over');
+
+                const fileInput = area.querySelector('.file-input');
+                if (fileInput && e.dataTransfer.files.length > 0) {
+                    fileInput.files = e.dataTransfer.files;
+                    const event = new Event('change');
+                    fileInput.dispatchEvent(event);
+                }
+            });
+        });
+
+        // Update progress bar based on filled fields
+        function updateProgress() {
+            const form = document.getElementById('applicationForm');
+            const inputs = form.querySelectorAll('input[required]');
+            let filledCount = 0;
+
+            inputs.forEach(input => {
+                if (input.value.trim() !== '') {
+                    filledCount++;
+                }
+            });
+
+            const resumeInput = document.getElementById('resumeInput');
+            if (resumeInput.files.length > 0) {
+                filledCount++;
+            }
+
+            const totalFields = inputs.length + 1; // +1 for resume
+            const percentage = Math.round((filledCount / totalFields) * 100);
+
+            document.querySelector('.progress-bar').style.width = percentage + '%';
+            document.querySelector('.progress-label').textContent = `Application Progress: ${percentage}% Complete`;
+        }
+
+        // Add event listeners to all inputs
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', updateProgress);
+            input.addEventListener('change', updateProgress);
+        });
+
+        // Save as draft function
+        function saveDraft() {
+            alert('Application saved as draft!');
+            console.log('Draft saved');
+        }
+
+        // Submit application function
+        function submitApplication() {
+            const form = document.getElementById('applicationForm');
+            const resumeInput = document.getElementById('resumeInput');
+
+            if (!form.checkValidity()) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            if (resumeInput.files.length === 0) {
+                alert('Please upload your resume/CV.');
+                return;
+            }
+
+            alert('Application submitted successfully!');
+            console.log('Application submitted');
+        }
+    </script>
+
+</body>
+
+</html>
