@@ -20,16 +20,7 @@ This project is a client-side web application designed to manage exams, intervie
 - Bootstrap 5
 - jQuery 3.7.1
 
-## Installation
 
-1. Clone or download the repository to a local folder.
-2. Open the project folder in your browser or a static file server.
-
-Example (serve with Python):
-
-```bash
-python -m http.server 8000
-# then open http://localhost:8000 in your browser
 ```
 
 ## Usage
